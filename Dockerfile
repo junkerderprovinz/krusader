@@ -96,6 +96,13 @@ LABEL org.opencontainers.image.description="Krusader für Unraid mit Selkies-Web
 LABEL org.opencontainers.image.source="https://github.com/junkerderprovinz/krusader"
 LABEL org.opencontainers.image.licenses="AGPL-3.0-only"
 LABEL org.opencontainers.image.vendor="junkerderprovinz"
+LABEL homepage.group="Tools" \
+      homepage.name="Krusader" \
+      homepage.icon="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/krusader/icon.png" \
+      homepage.description="Twin-pane file manager on a web desktop" \
+      glance.name="Krusader" \
+      glance.icon="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/krusader/icon.png" \
+      glance.description="Twin-pane file manager on a web desktop"
 
 # TITLE feeds the PWA manifest and SELKIES_UI_TITLE the tab and sidebar title
 # of the Selkies client; this base needs both.
