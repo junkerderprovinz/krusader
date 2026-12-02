@@ -113,6 +113,7 @@ The files and folders in these pictures are made up.
 - **Dark Mode** for Krusader, Kate and the rest of KDE. One variable switches to light.
 - **Icons that follow the row colour.** Krusader is built from source with a patch that tints each file icon in its row's text colour, so icons stay readable on any highlight.
 - **Kate, KRename and Kompare included.** Kate is the editor behind F4, KRename renames hundreds of files at once, and File → Compare by Content opens a real diff.
+- **Remote folders over SFTP, SMB, NFS and fish** through Tools → New Net Connection, next to FTP and WebDAV.
 - **Archives out of the box:** RAR, 7z, ZIP, TAR, GZ, BZ2, XZ and more, with Extract RAR here in the right-click menu.
 - **33 languages**, picked from a dropdown in the Unraid template.
 - **The desktop follows your browser window**, so there is no screen size to set, and quitting Krusader starts a fresh one instead of leaving a black screen.

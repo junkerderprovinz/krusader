@@ -139,6 +139,9 @@ RUN set -eux; \
         # under krusaderrc [Dependencies] "diff utility", so a user who mounts
         # another differ can point that key elsewhere.
         kompare \
+        # KIO workers for sftp, smb, fish, nfs and mtp. Without them New Net
+        # Connection offers only ftp and webdav.
+        kio-extras \
         # theme and icons
         breeze breeze-icon-theme kde-style-breeze \
         # Archive tools. From resolute on the RAR codec for 7zip is 7zip-rar;
