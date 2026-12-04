@@ -39,7 +39,7 @@ ARG KRUSADER_SHA256=c9b79bfade6cc69fe0e341ecef932fcac8afd9fe94e8cbcfbd729feb5439
 # another one (a rollback to noble, say), build with KRUSADER_SOURCE_BUILD=0:
 # a resolute binary over another series' runtime would not start, and the CI
 # smoke gate checks that the patched binary runs.
-FROM ubuntu:resolute@sha256:d66b366dac61b575bee2aef07e9c26e8070096fbe84a3d4d3eb0da069b5d76db AS krusader-build
+FROM ubuntu:resolute@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd AS krusader-build
 ARG KRUSADER_VERSION
 ARG KRUSADER_SHA256
 RUN set -eux; \
@@ -80,7 +80,7 @@ RUN set -eux; \
     touch /staging/usr/share/krusader/.icontint
 
 # KRUSADER_SOURCE_BUILD=0 selects an empty staging tree, so the apt krusader stays.
-FROM ubuntu:resolute@sha256:d66b366dac61b575bee2aef07e9c26e8070096fbe84a3d4d3eb0da069b5d76db AS krusader-artifact-0
+FROM ubuntu:resolute@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd AS krusader-artifact-0
 RUN mkdir -p /staging
 FROM krusader-build AS krusader-artifact-1
 # hadolint ignore=DL3006
