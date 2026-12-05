@@ -39,7 +39,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y shellcheck
           # All shell scripts shipped in the image: *.sh, the extensionless
-          # s6-rc.d service scripts (run), the session starter and the openbox
+          # s6-rc.d service scripts (run), the session starter and the session
           # autostart. Shebangs are honoured (no forced --shell); the
           # with-contenv scripts carry a "shellcheck shell=bash" directive.
           SCRIPTS=$(find rootfs -type f \( -name '*.sh' -o -name 'run' -o -name 'autostart' -o -name 'krusader-session' \))

@@ -33,8 +33,8 @@ in the main [`README.md`](README.md).
 | # | Bug | Status | User-visible symptom | Fix applied |
 |---|---|---|---|---|
 | 1 | UI state not persisted | **Fixed** | After `File → Quit` and a fresh container start, status-bar visibility, panel widths, last directory and window geometry came back at defaults | `plasma-workspace` added to Dockerfile; new `rootfs/usr/local/bin/krusader-session` wrapper starts `ksmserver --no-lockscreen` before krusader within the same `dbus-launch` session so `org.kde.ksmserver` is present on the session bus. `autostart` now calls `krusader-session` instead of `krusader` directly. |
-| 2 | Kate opens maximised + window `X` freezes | **Fixed** | Kate filled the full Selkies viewport on launch; clicking close hung for ~10 s | Openbox application rule `<application class="kate">` added to `rootfs/defaults/openbox-rc.xml` (size 1100×750, centered). Freeze fixed by same `ksmserver` work as #1. |
-| 3 | Krusader window comes back small (≈ 800×600) | **Fixed** | Window started at openbox default size rather than full viewport | Openbox application rule `<application class="krusader"><maximized>yes</maximized>` added to `rootfs/defaults/openbox-rc.xml`. |
+| 2 | Kate opens maximised + window `X` freezes | **Fixed** | Kate filled the full Selkies viewport on launch; clicking close hung for ~10 s | Openbox application rule `<application class="kate">` added to `rootfs/etc/xdg/openbox/rc.xml` (size 1100×750, centered). Freeze fixed by same `ksmserver` work as #1. |
+| 3 | Krusader window comes back small (≈ 800×600) | **Fixed** | Window started at openbox default size rather than full viewport | Openbox application rule `<application class="krusader"><maximized>yes</maximized>` added to `rootfs/etc/xdg/openbox/rc.xml`. |
 | 4 | Template `KRUSADER_LANG` ignored | **Fixed** | User set e.g. `de` in Unraid template, Krusader still came up in English | `init-krusader/run` now reads the locale values written by `krusader-language.sh` and pushes them into `/run/s6/container_environment/` via `set_env`, overriding the static Docker-ENV defaults. `autostart` fallback changed from hardcoded `de_DE.UTF-8` to neutral `en_US.UTF-8`. |
 | 5 | Pasted UPPERCASE arrives lowercase (Firefox) | **Fixed**, see [Bug #5](#bug-5-pasted-uppercase-arrives-lowercase-on-firefox-issue-27) | Copying `Big Chicken A Fast Food Conspiracy` and pasting into a Krusader dialog produces `big chicken a fast food conspiracy` on Firefox; Chromium (Brave, Edge) is unaffected (issue #27). | `BASE_TAG` is the pinned `ubunturesolute` Selkies 2.0 base, which ships the fix from `selkies-project/selkies:main`. Verified byte-level against the built image: the retype-path bug is gone (`_handleMobileInput` now calls `_typeText` directly, no `Shift_L` injection) and a native `paste`-event clipboard sync is present, no `about:config` change needed on Firefox/Safari anymore. `setxkbmap` keymap loading stays, it's still a correct, harmless fix for a related failure mode. |
 | 6 | Shift plus a function key loses the Shift | **Fixed**, see [Bug #6](#bug-6-shift-plus-a-function-key-arrives-without-the-shift) | Shift+F4 ran Edit File instead of New Text File, and on a folder only answered that folders cannot be edited. Shift+F2 and the other Shift plus function key shortcuts behaved the same way. | Fixed upstream in the base image (selkies `720fad27`, `is_function_keysym()`), which also covers Shift+Home and Shift+Arrow. This repo carried a bridge patch for v2.4.0; it stopped the build when the base caught up, as designed, and was removed in v2.5.0. |
@@ -135,7 +135,7 @@ what v1.0.x does today.
 ### Why
 
 - The maximise-on-launch is openbox' default behaviour because the cleaned-up
-  `rootfs/defaults/openbox-rc.xml` has an empty `<applications/>` block (we
+  `rootfs/etc/xdg/openbox/rc.xml` has an empty `<applications/>` block (we
   removed the over-eager "force maximize everything" rule). Kate doesn't ship
   its own default geometry, so openbox stretches it.
 - The window-X freeze has the same root cause as Bug #1: the absence of
@@ -149,7 +149,7 @@ what v1.0.x does today.
 This bug **disappears entirely** once Bug #1 is fixed (the same `ksmserver`
 work also makes Kate's close-event route correctly).
 
-For the maximise issue alone, add to `rootfs/defaults/openbox-rc.xml`:
+For the maximise issue alone, add to `rootfs/etc/xdg/openbox/rc.xml`:
 ```xml
 <applications>
   <application class="kate">
@@ -188,7 +188,7 @@ restore the saved geometry), the result is "default openbox size".
 ### Fix sketch
 
 Scoped maximise rule for the Krusader window class, add inside
-`<applications>` in `rootfs/defaults/openbox-rc.xml`:
+`<applications>` in `rootfs/etc/xdg/openbox/rc.xml`:
 ```xml
 <application class="krusader">
   <maximized>yes</maximized>
@@ -688,7 +688,7 @@ If/when this work is picked up again, this is the cheapest-first / highest-lever
 1. **Bug #4**: pure shell-script fix in `cont-init.d`, no new packages, no
    image-size hit. ~30 min including the locale-gen verification. Standalone
    value to users (Unraid template language picker actually works).
-2. **Bug #3**: single edit in `rootfs/defaults/openbox-rc.xml`, no new
+2. **Bug #3**: single edit in `rootfs/etc/xdg/openbox/rc.xml`, no new
    packages. Standalone value, no regression risk (rule is class-scoped).
 3. **Bug #1 + Bug #2** (together): install `plasma-workspace`, add s6 oneshot
    for `ksmserver`, export `SESSION_MANAGER`, add the Kate openbox rule.

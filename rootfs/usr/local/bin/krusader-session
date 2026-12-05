@@ -64,9 +64,9 @@ _save_and_quit() {
 trap _save_and_quit TERM INT HUP
 
 # Krusader is the container's only window. When the user quits it (File > Quit,
-# the window's close button, Ctrl+Q), openbox keeps running on an empty desktop
-# and the WebUI stays black until the container restarts, so krusader is
-# restarted here instead.
+# the window's close button, Ctrl+Q), the window manager keeps running on an
+# empty desktop and the WebUI stays black until the container restarts, so
+# krusader is restarted here instead.
 #
 # Two guards stop a spin. Both count only runs shorter than KR_MIN_RUNTIME
 # seconds, and both reset after any longer run:
@@ -81,9 +81,8 @@ trap _save_and_quit TERM INT HUP
 #                  Kept high, so a user who quits a few times in quick
 #                  succession keeps the session.
 #
-# These messages go to the session's stderr, which startwm.sh sends to
-# /dev/null so nothing trails the READY banner in `docker logs`. They are for
-# debugging with that redirect removed.
+# These messages go to the session's stderr, which SELKIES_APP_LOGS puts in
+# `docker logs`.
 KR_MIN_RUNTIME=5
 KR_MAX_FAILS=5
 KR_MAX_QUICK=20

@@ -1,10 +1,8 @@
 #!/usr/bin/with-contenv bash
 # shellcheck shell=bash
 # Theme and config bootstrap for Krusader. Runs after init-selkies-config, which
-# copies /defaults/autostart into /config/.config/openbox/autostart and restores
-# /etc/xdg/openbox/rc.xml from a .bak on every start before applying its
-# NO_DECOR/NO_FULL seds. The full rc.xml override in 2d still wins because this
-# runs afterwards, but NO_DECOR/NO_FULL have no effect on it.
+# copies /defaults/autostart into /config/.config/openbox/autostart on the first
+# start only.
 #
 # KDE apps colour themselves through KColorScheme, which works only when
 #   (a) the "kde" Qt platform theme plugin is loaded (libkdeplatformtheme.so
@@ -125,7 +123,7 @@ if [[ -f "${CONFIG_HOME}/krusaderrc" ]]; then
     ensure_ini_key "${CONFIG_HOME}/krusaderrc" "Startup" "Show statusbar"      "true"
     ensure_ini_key "${CONFIG_HOME}/krusaderrc" "Startup" "Show Cmd Line"       "true"
     ensure_ini_key "${CONFIG_HOME}/krusaderrc" "Startup" "Show Function Keys"  "true"
-    # openbox has no system tray, so "Show and close to tray" would hide the
+    # The session has no system tray, so "Show and close to tray" would hide the
     # window with no way to get it back (#26).
     ensure_ini_key "${CONFIG_HOME}/krusaderrc" "Look&Feel" "Minimize To Tray"   "false"
     log "krusaderrc: Startup-Keys idempotent gesichert"
@@ -208,17 +206,10 @@ if [[ -f "${DEFAULTS}/syntax-themes/DarkMode.theme" ]]; then
     log "Kate Dark Mode syntax theme deployed"
 fi
 
-# 2c) The openbox autostart is replaced on every start.
+# 2c) The autostart is replaced on every start. The Selkies window manager
+# looks for it in the openbox folder first on X11.
 cp -af "${DEFAULTS}/autostart" "${CONFIG_HOME}/openbox/autostart"
 chmod 0755 "${CONFIG_HOME}/openbox/autostart"
-
-# 2d) The base patches openbox's rc.xml to open every window maximised, dialogs
-# such as "Delete file?" included. Dialogs should keep their natural or last
-# used size.
-if [[ -f "${DEFAULTS}/openbox-rc.xml" ]]; then
-    install -m 0644 "${DEFAULTS}/openbox-rc.xml" /etc/xdg/openbox/rc.xml
-    log "openbox rc.xml overridden (no force-maximize for dialogs)"
-fi
 
 # 3) Language and theme
 /usr/local/bin/krusader-language.sh "${KRUSADER_LANG:-de}" || log "language hook failed"
@@ -392,8 +383,8 @@ chown -R abc:abc /config/.config /config/.local 2>/dev/null || true
 
 # 3b) KService cache for Open With (#22). KOpenWithDialog is filled from
 # KSycoca, a binary cache that KApplicationTrader queries, not from the
-# .desktop files. A full Plasma session has kded6 build it at startup; under
-# openbox kded6 starts late if at all, through D-Bus activation when some KIO
+# .desktop files. A full Plasma session has kded6 build it at startup; outside
+# Plasma kded6 starts late if at all, through D-Bus activation when some KIO
 # call happens to trigger it, with no guarantee that this happens before the
 # user's first Open With. Without the cache the dialog shows an empty
 # application list and an empty command box, the same as reported for Dolphin

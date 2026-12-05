@@ -1,9 +1,9 @@
 #!/bin/sh
 # Krusader session autostart for linuxserver/baseimage-selkies.
 #
-# openbox runs this with /bin/sh (dash) whatever the shebang says, so a bashism
-# such as [[ ]] fails silently ("[[: not found", the block is skipped) while the
-# rest carries on. Keep it POSIX.
+# The Selkies window manager runs this with /bin/sh (dash) whatever the shebang
+# says, so a bashism such as [[ ]] fails silently ("[[: not found", the block
+# is skipped) while the rest carries on. Keep it POSIX.
 #
 # init-selkies-config copies it to /config/.config/openbox/autostart on the
 # first start and init-krusader replaces it on every start after that. The
@@ -69,11 +69,10 @@ echo "[krusader-autostart] KDE_COLOR_SCHEME_PATH=$KDE_COLOR_SCHEME_PATH" >&2
 echo "[krusader-autostart] GTK_THEME=$GTK_THEME" >&2
 echo "[krusader-autostart] LANG=$LANG" >&2
 
-# The Selkies base starts Xvfb with no keymap and leaves the X11 keymap to the
-# deployment. Selkies' keystroke retype paste path (input.js's
-# _handleMobileInput, used whenever the byte-exact clipboard channel is
-# unavailable, notably on Firefox; see TROUBLESHOOTING.md Bug #5) injects
-# Shift_L plus the lowercase keysym, and without a keymap Shift_L never binds,
+# The X11 keymap is left to the deployment. Selkies' keystroke retype paste
+# path (input.js's _handleMobileInput, used whenever the byte-exact clipboard
+# channel is unavailable, notably on Firefox; see TROUBLESHOOTING.md Bug #5)
+# injects Shift_L plus the lowercase keysym, and without a keymap Shift_L never binds,
 # so every capital falls to keymap level 0. A full keymap binds Shift_L
 # as a real modifier and gives each letter an uppercase level 1. That closes one
 # failure mode of the retype path, an unbound Shift, not the flaws in the
@@ -86,10 +85,8 @@ else
     echo "[krusader-autostart] keymap: setxkbmap FAILED (layout=${KEYBOARD_LAYOUT:-us}): ${setxkbmap_out}" >&2
 fi
 
-# dbus-launch provides the bus for the KIO workers (krarc, file, smb, ...).
-# startwm.sh already wraps openbox in dbus-launch, so this inner bus is nested;
-# it stays because it works, although a box test showed duplicate kded and KIO
-# effects. krusader-session starts ksmserver before krusader in the same D-Bus
+# dbus-launch provides the session bus for the KIO workers (krarc, file, smb,
+# ...). krusader-session starts ksmserver before krusader in the same D-Bus
 # context, which window state persistence (bug #1) and Kate's close events
 # (bug #2) depend on.
 exec dbus-launch --exit-with-session krusader-session

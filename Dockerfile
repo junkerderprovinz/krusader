@@ -1,8 +1,8 @@
 # syntax=docker/dockerfile:1.29@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 #
 # Krusader for Unraid, community edition, on the LinuxServer Selkies base image
-# (successor of their KasmVNC packaging): X11 and openbox streamed to a web
-# client as H.264 video.
+# (successor of their KasmVNC packaging): an X11 session under the window
+# manager built into Selkies, streamed to a web client as H.264 video.
 #
 # Added on top of the base image:
 #   * Krusader (twin-pane file manager)
@@ -16,10 +16,10 @@
 # Repository:  https://github.com/junkerderprovinz/krusader
 # License:     AGPL-3.0-only (this wrapper); Krusader upstream is GPL-3.0
 #
-# ubunturesolute is Ubuntu 26.04 (Krusader 2.9.0 on KF6, #16) with Selkies 2.0,
-# which carries the Firefox/Safari clipboard fix for #27.
+# ubunturesolute is Ubuntu 26.04 (Krusader 2.9.0 on KF6, #16) with Selkies
+# 2.3.0, which carries the Firefox/Safari clipboard fix for #27.
 # renovate: datasource=docker depName=ghcr.io/linuxserver/baseimage-selkies
-ARG BASE_TAG=ubunturesolute@sha256:d4ae325a438128738bfb058ef4f8e9b08ff11233e450944c40c6de23d317b7c7
+ARG BASE_TAG=ubunturesolute@sha256:0875db2b19baa803ea53826a3d30ea34787b410ba21e8734a0de4467b697aa1f
 # 1 builds Krusader from source with the panel icon tint patches in patches/
 # and installs it over the apt package; 0 keeps the plain apt Krusader as an
 # emergency fallback.
@@ -109,11 +109,21 @@ LABEL homepage.group="Tools" \
 #
 # Selkies turns basic auth on by default and will not start without a password,
 # so SELKIES_ENABLE_BASIC_AUTH=false keeps a container without one free of a
-# login. Selkies listens on localhost only, so a real CUSTOM_USER/PASSWORD is
-# enforced by nginx, the one reachable entry point.
+# login. Selkies still asks for HTTP basic auth once a real CUSTOM_USER/PASSWORD
+# is set.
+#
+# Krusader is the only application, so SELKIES_SESSION_SWITCH takes the switch
+# to the Selkies desktop shell out of the window menus. SELKIES_WM_MAXIMIZE=false
+# leaves maximising to the rules in /etc/xdg/openbox/rc.xml, which maximise
+# Krusader's main window and leave its dialogs, Kate and Konsole at their own
+# size. SELKIES_APP_LOGS keeps the session's output in the container log, where
+# the base would discard it.
 ENV TITLE="Krusader" \
     SELKIES_UI_TITLE="Krusader" \
-    SELKIES_ENABLE_BASIC_AUTH="false"
+    SELKIES_ENABLE_BASIC_AUTH="false" \
+    SELKIES_SESSION_SWITCH="false" \
+    SELKIES_WM_MAXIMIZE="false" \
+    SELKIES_APP_LOGS="true"
 
 # Qt draws a window's contents at the DPI Selkies hands a HiDPI browser but
 # keeps the window at its old size, so a laptop streaming in physical pixels
@@ -128,12 +138,10 @@ ENV SELKIES_USE_CSS_SCALING="true" \
 #
 # The upgrade takes the fixes Ubuntu and Docker have published since
 # LinuxServer built the base. Its edits to package config files such as
-# sudoers are kept, and xvfb is held because the base replaces its Xvfb with
-# a patched build that an upgraded package would overwrite.
+# sudoers are kept.
 RUN set -eux; \
     sed -i '/^Components:/ s/$/ multiverse universe restricted/' /etc/apt/sources.list.d/ubuntu.sources 2>/dev/null || true; \
     apt-get update; \
-    apt-mark hold xvfb; \
     DEBIAN_FRONTEND=noninteractive apt-get upgrade -y \
         -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold; \
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
@@ -158,9 +166,9 @@ RUN set -eux; \
         lhasa arj unace rpm cpio \
         # KDE/Qt runtime
         dbus-x11 kde-cli-tools kdialog keditbookmarks \
-        # x11-xkb-utils (setxkbmap) and xkb-data: the Selkies base ships Xvfb with
-        # no keymap, so autostart loads a full keymap at session start to bind
-        # Shift and keep pasted uppercase from collapsing to lowercase (#27).
+        # x11-xkb-utils (setxkbmap) and xkb-data: autostart loads a full keymap
+        # at session start to bind Shift and keep pasted uppercase from
+        # collapsing to lowercase (#27).
         x11-xkb-utils xkb-data \
         # Sonnet's hunspell backend; without it KDE apps report "No speller
         # backends available!".
@@ -298,14 +306,6 @@ RUN set -eux; \
     done; \
     locale-gen
 
-# The base serves the web client without a cache header, so browsers keep the
-# page for days and show a black "connecting" screen while the container is
-# stopped. no-cache makes every load ask the container first.
-RUN set -eux; \
-    conf=/defaults/default.conf; \
-    grep -q 'location SUBFOLDER {' "$conf"; \
-    sed -i 's|^\( *\)location SUBFOLDER {|&\n\1  add_header Cache-Control "no-cache" always;|' "$conf"
-
 COPY rootfs/ /
 
 # The init log banner has one source, .github/assets/banner-raw.txt. CR is
@@ -317,10 +317,10 @@ RUN tr -d '\r' < /usr/local/share/banner-raw.txt > /usr/local/share/banner.txt \
     && : > /etc/s6-overlay/s6-rc.d/init-adduser/branding
 
 # Browser tab favicon (#12). Selkies has one branding path,
-# /usr/share/selkies/www/icon.png, which the base's init-nginx copies to
-# web/favicon.ico and web/icon.png on every start and references from the
-# generated manifest.json. The build fails if the path is gone, so a changed
-# base layout shows up in CI and the weekly rebuild.
+# /usr/share/selkies/www/icon.png, which init-selkies-config hands to Selkies
+# as SELKIES_UI_ICON and copies into the web client on every start. The build
+# fails if the path is gone, so a changed base layout shows up in CI and the
+# weekly rebuild.
 COPY .github/assets/icon.png /usr/local/share/krusader-icon.png
 RUN set -eux; \
     dst=/usr/share/selkies/www/icon.png; \
@@ -328,16 +328,16 @@ RUN set -eux; \
     cp /usr/local/share/krusader-icon.png "$dst"; \
     echo "krusader: branded selkies icon at $dst"
 
-# rootfs/ ships svc-xorg/dependencies.d/init-dpi so the DPI is settled before
-# Xvfb starts. If a base bump renamed that service, COPY
-# rootfs/ / would create svc-xorg as a service directory without a type file;
-# s6-rc-compile would then abort and every container would exit at boot while
-# the build stays green. Checking for the base's own type file makes that a
-# build error.
+# rootfs/ ships svc-selkies/dependencies.d/init-dpi so the DPI is settled
+# before Selkies starts the X session. If a base bump renamed that service,
+# COPY rootfs/ / would create svc-selkies as a service directory without a type
+# file; s6-rc-compile would then abort and every container would exit at boot
+# while the build stays green. Checking for the base's own type file makes that
+# a build error.
 RUN set -eux; \
-    t=/etc/s6-overlay/s6-rc.d/svc-xorg/type; \
-    [ -f "$t" ] || { echo "ERROR: $t missing, the selkies base renamed or dropped svc-xorg; re-point rootfs/etc/s6-overlay/s6-rc.d/svc-xorg/dependencies.d/init-dpi at the new service"; exit 1; }; \
-    echo "krusader: dpi oneshot ordered before $(cat "$t") service svc-xorg"
+    t=/etc/s6-overlay/s6-rc.d/svc-selkies/type; \
+    [ -f "$t" ] || { echo "ERROR: $t missing, the selkies base renamed or dropped svc-selkies; re-point rootfs/etc/s6-overlay/s6-rc.d/svc-selkies/dependencies.d/init-dpi at the new service"; exit 1; }; \
+    echo "krusader: dpi oneshot ordered before $(cat "$t") service svc-selkies"
 
 # The status bar's MediaButton uses the system-file-manager icon, while the
 # file panel draws a directory as inode-directory, which Breeze ships as a
@@ -388,8 +388,7 @@ RUN chmod +x /usr/local/bin/krusader-*.sh \
              /etc/s6-overlay/s6-rc.d/init-dpi/run \
              /etc/s6-overlay/s6-rc.d/init-krusader/run \
              /etc/s6-overlay/s6-rc.d/svc-krusader-ready/run \
-             /defaults/autostart \
-             /defaults/startwm.sh
+             /defaults/autostart
 
 # KRUSADER_LANG (an ISO code or "system"), KRUSADER_THEME (dark or light) and
 # KEYBOARD_LAYOUT are meant to be set from the Unraid template. The base serves

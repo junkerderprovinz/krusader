@@ -8,7 +8,7 @@
      shows no suggestions and a double-click falls back to the chooser even
      with a correct mimeapps.list. plasma-workspace ships only
      plasma-applications.menu, which a full Plasma session selects through
-     XDG_MENU_PREFIX=plasma-. Under openbox a plain include-everything menu
+     XDG_MENU_PREFIX=plasma-. Outside Plasma a plain include-everything menu
      gives the service index, and menu categories are not needed. -->
 <Menu>
   <Name>Applications</Name>
