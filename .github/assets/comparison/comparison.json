@@ -55,9 +55,18 @@
       "label": "Browser clipboard",
       "values": [
         "yes",
-        "partly",
-        "partly",
-        "partly"
+        {
+          "mark": "partly",
+          "note": "Only through the clipboard box in the noVNC side panel."
+        },
+        {
+          "mark": "partly",
+          "note": "Syncs only in Chromium over HTTPS, otherwise a side panel box."
+        },
+        {
+          "mark": "partly",
+          "note": "Only through the clipboard box in the noVNC side panel."
+        }
       ]
     },
     {

@@ -135,7 +135,7 @@ The files and folders in these pictures are made up.
 |---|:---:|:---:|:---:|:---:|
 | Web stack | **Selkies** | noVNC | noVNC | noVNC |
 | HW-accelerated rendering | ✅ | ❌ | ❌ | ❌ |
-| Browser clipboard | ✅ | ⚠️ | ⚠️ | ⚠️ |
+| Browser clipboard | ✅ | ⚠️ Only through the clipboard box in the noVNC side panel. | ⚠️ Syncs only in Chromium over HTTPS, otherwise a side panel box. | ⚠️ Only through the clipboard box in the noVNC side panel. |
 | File upload via WebUI | ✅ | ❌ | ❌ | ❌ |
 | Dark Mode default | ✅ | ❌ | ❌ | ❌ |
 | Kate as editor | ✅ | ❌ | ❌ | ❌ |
