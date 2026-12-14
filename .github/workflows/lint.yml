@@ -36,8 +36,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Run shellcheck
         run: |
-          sudo apt-get update
-          sudo apt-get install -y shellcheck
+          shellcheck --version | head -n 2
           # All shell scripts shipped in the image: *.sh, the extensionless
           # s6-rc.d service scripts (run), the session starter and the session
           # autostart. Shebangs are honoured (no forced --shell); the
@@ -81,10 +80,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Validate XML files
+        # The CA template lives in unraid-apps; this validates any XML added
+        # here. Python's parser is on the runner already, so no apt mirror is
+        # needed.
         run: |
-          sudo apt-get update
-          sudo apt-get install -y libxml2-utils
-          for f in $(find . -name '*.xml' -not -path './.git/*'); do
-            echo "Checking $f"
-            xmllint --noout "$f"
-          done
+          find . -name '*.xml' -not -path './.git/*' -print \
+            -exec python3 -c 'import sys, xml.dom.minidom; [xml.dom.minidom.parse(f) for f in sys.argv[1:]]' {} +
