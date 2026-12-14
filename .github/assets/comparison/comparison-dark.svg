@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="830" height="433" viewBox="0 0 830 433" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+  <defs><g id="yes"><path d="M-6.5 0.5l4.2 4.2 8.8-9" fill="none" stroke="#3fb950" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g><g id="partly"><path d="M0-7.4L7.8 6.2H-7.8Z" fill="#d29922" stroke="#d29922" stroke-width="2.2" stroke-linejoin="round"/><rect x="-1.1" y="-3.2" width="2.2" height="5.2" rx="1.1" fill="#0d1117"/><circle cy="4.1" r="1.25" fill="#0d1117"/></g><g id="no"><path d="M-5.2-5.2L5.2 5.2M5.2-5.2L-5.2 5.2" stroke="#f85149" stroke-width="2.6" stroke-linecap="round"/></g><g id="unknown"><circle r="7.6" fill="none" stroke="#9198a1" stroke-width="1.6"/><path d="M-2.5-2.2a2.6 2.6 0 1 1 3.6 2.4c-.8.35-1.1.85-1.1 1.6v.3" fill="none" stroke="#9198a1" stroke-width="1.7" stroke-linecap="round"/><circle cy="4" r="1.1" fill="#9198a1"/></g><g id="yes-on"><path d="M-6.5 0.5l4.2 4.2 8.8-9" fill="none" stroke="#1a7f37" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g><g id="partly-on"><path d="M0-7.4L7.8 6.2H-7.8Z" fill="#bf8700" stroke="#bf8700" stroke-width="2.2" stroke-linejoin="round"/><rect x="-1.1" y="-3.2" width="2.2" height="5.2" rx="1.1" fill="#FFE600"/><circle cy="4.1" r="1.25" fill="#FFE600"/></g><g id="no-on"><path d="M-5.2-5.2L5.2 5.2M5.2-5.2L-5.2 5.2" stroke="#cf222e" stroke-width="2.6" stroke-linecap="round"/></g><g id="unknown-on"><circle r="7.6" fill="none" stroke="#59636e" stroke-width="1.6"/><path d="M-2.5-2.2a2.6 2.6 0 1 1 3.6 2.4c-.8.35-1.1.85-1.1 1.6v.3" fill="none" stroke="#59636e" stroke-width="1.7" stroke-linecap="round"/><circle cy="4" r="1.1" fill="#59636e"/></g></defs>
+  <rect x="0" y="85" width="830" height="34" rx="6" fill="#151b23"/>
+  <rect x="0" y="153" width="830" height="34" rx="6" fill="#151b23"/>
+  <rect x="0" y="221" width="830" height="34" rx="6" fill="#151b23"/>
+  <rect x="0" y="289" width="830" height="34" rx="6" fill="#151b23"/>
+  <rect x="0" y="357" width="830" height="34" rx="6" fill="#151b23"/>
+  <clipPath id="pillar-lit"><polygon points="-49.25,-212.5 851.75,-212.5 -49.25,688.5"/></clipPath>
+  <rect x="347" y="76" width="116.5" height="334" rx="14" fill="#1c222b"/>
+  <rect x="343" y="71" width="116.5" height="334" rx="14" fill="#E9CF00"/>
+  <rect x="343" y="71" width="116.5" height="334" rx="14" fill="#FFE600" clip-path="url(#pillar-lit)"/>
+  <circle cx="391.25" cy="398" r="2.2" fill="#8a7a00"/>
+  <circle cx="401.25" cy="398" r="2.2" fill="#8a7a00"/>
+  <circle cx="411.25" cy="398" r="2.2" fill="#8a7a00"/>
+  <text transform="translate(403.25 65) rotate(-45)" font-size="14" font-weight="600" fill="#ffffff">This image</text>
+  <text transform="translate(525.75 65) rotate(-45)" font-size="14" fill="#ffffff">binhex</text>
+  <text transform="translate(648.25 65) rotate(-45)" font-size="14" fill="#ffffff">jlesage</text>
+  <text transform="translate(770.75 65) rotate(-45)" font-size="14" fill="#ffffff">ich777</text>
+  <rect x="0" y="79" width="830" height="2" rx="1" fill="#ffffff"/>
+  <text transform="translate(10 106.4)" font-size="15" fill="#ffffff">HW-accelerated rendering</text>
+  <use href="#yes-on" x="401.25" y="102"/>
+  <use href="#no" x="523.75" y="102"/>
+  <use href="#no" x="646.25" y="102"/>
+  <use href="#no" x="768.75" y="102"/>
+  <text transform="translate(10 140.4)" font-size="15" fill="#ffffff">Browser clipboard</text>
+  <use href="#yes-on" x="401.25" y="136"/>
+  <use href="#partly" x="523.75" y="136"/>
+  <use href="#partly" x="646.25" y="136"/>
+  <use href="#partly" x="768.75" y="136"/>
+  <text transform="translate(10 174.4)" font-size="15" fill="#ffffff">File upload via WebUI</text>
+  <use href="#yes-on" x="401.25" y="170"/>
+  <use href="#no" x="523.75" y="170"/>
+  <use href="#no" x="646.25" y="170"/>
+  <use href="#no" x="768.75" y="170"/>
+  <text transform="translate(10 208.4)" font-size="15" fill="#ffffff">Dark Mode default</text>
+  <use href="#yes-on" x="401.25" y="204"/>
+  <use href="#no" x="523.75" y="204"/>
+  <use href="#no" x="646.25" y="204"/>
+  <use href="#no" x="768.75" y="204"/>
+  <text transform="translate(10 242.4)" font-size="15" fill="#ffffff">Kate as editor</text>
+  <use href="#yes-on" x="401.25" y="238"/>
+  <use href="#no" x="523.75" y="238"/>
+  <use href="#no" x="646.25" y="238"/>
+  <use href="#no" x="768.75" y="238"/>
+  <text transform="translate(10 276.4)" font-size="15" fill="#ffffff">Batch rename (krename)</text>
+  <use href="#yes-on" x="401.25" y="272"/>
+  <use href="#no" x="523.75" y="272"/>
+  <use href="#no" x="646.25" y="272"/>
+  <use href="#no" x="768.75" y="272"/>
+  <text transform="translate(10 310.4)" font-size="15" fill="#ffffff">RAR right-click</text>
+  <use href="#yes-on" x="401.25" y="306"/>
+  <use href="#no" x="523.75" y="306"/>
+  <use href="#no" x="646.25" y="306"/>
+  <use href="#no" x="768.75" y="306"/>
+  <text transform="translate(10 344.4)" font-size="15" fill="#ffffff">Language dropdown</text>
+  <use href="#yes-on" x="401.25" y="340"/>
+  <use href="#no" x="523.75" y="340"/>
+  <use href="#no" x="646.25" y="340"/>
+  <use href="#no" x="768.75" y="340"/>
+  <text transform="translate(10 378.4)" font-size="15" fill="#ffffff">Multi-arch</text>
+  <use href="#yes-on" x="401.25" y="374"/>
+  <text x="523.75" y="378.48" text-anchor="middle" font-size="13" fill="#9198a1">amd64</text>
+  <use href="#yes" x="646.25" y="374"/>
+  <text x="768.75" y="378.48" text-anchor="middle" font-size="13" fill="#9198a1">amd64</text>
+  <use href="#yes" transform="translate(18 420) scale(0.85)"/>
+  <text transform="translate(32 425)" font-size="14" fill="#ffffff">yes</text>
+  <use href="#partly" transform="translate(86.61 420) scale(0.85)"/>
+  <text transform="translate(100.61 425)" font-size="14" fill="#ffffff">partly</text>
+  <use href="#no" transform="translate(172.19 420) scale(0.85)"/>
+  <text transform="translate(186.19 425)" font-size="14" fill="#ffffff">no</text>
+  <use href="#unknown" transform="translate(235.99 420) scale(0.85)"/>
+  <text transform="translate(249.99 425)" font-size="14" fill="#ffffff">undocumented</text>
+</svg>

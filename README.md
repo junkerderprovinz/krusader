@@ -123,6 +123,14 @@ The files and folders in these pictures are made up.
 
 <p><a id="5-how-it-compares" href="#5-how-it-compares"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/sections/5-how-it-compares-dark.svg"><img src=".github/assets/sections/5-how-it-compares.svg" alt="5. How it compares" width="100%"></picture></a></p>
 
+<!-- comparison-table: written by .github/assets/gen-comparison-table.mjs -->
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/krusader/main/.github/assets/comparison/comparison-dark.svg"><img src="https://raw.githubusercontent.com/junkerderprovinz/krusader/main/.github/assets/comparison/comparison.svg" alt="This Krusader image next to the binhex, jlesage and ich777 images: hardware-accelerated rendering, browser clipboard, upload, dark mode, Kate, batch rename, RAR and a language menu." width="100%"></picture></p>
+
+
+
+<details>
+<summary>The table as text</summary>
+
 | | **This image** | binhex | jlesage | ich777 |
 |---|:---:|:---:|:---:|:---:|
 | Web stack | **Selkies** | noVNC | noVNC | noVNC |
@@ -136,6 +144,11 @@ The files and folders in these pictures are made up.
 | Language dropdown | ✅ (33) | ❌ | ❌ | ❌ |
 | Multi-arch | ✅ amd64 + arm64 | amd64 | ✅ | amd64 |
 | Base | LinuxServer | binhex/Arch | jlesage/Alpine | ich777/Debian |
+
+✅ yes · ⚠️ partly · ❌ no · ❓ undocumented.
+
+</details>
+<!-- /comparison-table -->
 
 <br>
 

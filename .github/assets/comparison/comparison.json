@@ -1,0 +1,156 @@
+{
+  "repo": "junkerderprovinz/krusader",
+  "alt": "This Krusader image next to the binhex, jlesage and ich777 images: hardware-accelerated rendering, browser clipboard, upload, dark mode, Kate, batch rename, RAR and a language menu.",
+  "note": "",
+  "legend": {
+    "yes": "yes",
+    "partly": "partly",
+    "no": "no",
+    "unknown": "undocumented"
+  },
+  "programs": [
+    {
+      "name": "This image",
+      "self": true
+    },
+    {
+      "name": "binhex"
+    },
+    {
+      "name": "jlesage"
+    },
+    {
+      "name": "ich777"
+    }
+  ],
+  "rows": [
+    {
+      "label": "Web stack",
+      "values": [
+        {
+          "text": "Selkies",
+          "md": "**Selkies**"
+        },
+        {
+          "text": "noVNC"
+        },
+        {
+          "text": "noVNC"
+        },
+        {
+          "text": "noVNC"
+        }
+      ]
+    },
+    {
+      "label": "HW-accelerated rendering",
+      "values": [
+        "yes",
+        "no",
+        "no",
+        "no"
+      ]
+    },
+    {
+      "label": "Browser clipboard",
+      "values": [
+        "yes",
+        "partly",
+        "partly",
+        "partly"
+      ]
+    },
+    {
+      "label": "File upload via WebUI",
+      "values": [
+        "yes",
+        "no",
+        "no",
+        "no"
+      ]
+    },
+    {
+      "label": "Dark Mode default",
+      "values": [
+        "yes",
+        "no",
+        "no",
+        "no"
+      ]
+    },
+    {
+      "label": "Kate as editor",
+      "values": [
+        "yes",
+        "no",
+        "no",
+        "no"
+      ]
+    },
+    {
+      "label": "Batch rename (krename)",
+      "values": [
+        "yes",
+        "no",
+        "no",
+        "no"
+      ]
+    },
+    {
+      "label": "RAR right-click",
+      "values": [
+        "yes",
+        "no",
+        "no",
+        "no"
+      ]
+    },
+    {
+      "label": "Language dropdown",
+      "values": [
+        {
+          "mark": "yes",
+          "note": "33",
+          "md": "(33)"
+        },
+        "no",
+        "no",
+        "no"
+      ]
+    },
+    {
+      "label": "Multi-arch",
+      "values": [
+        {
+          "mark": "yes",
+          "note": "amd64 + arm64",
+          "md": "amd64 + arm64"
+        },
+        {
+          "text": "amd64"
+        },
+        "yes",
+        {
+          "text": "amd64"
+        }
+      ]
+    },
+    {
+      "label": "Base",
+      "values": [
+        {
+          "text": "LinuxServer"
+        },
+        {
+          "text": "binhex/Arch"
+        },
+        {
+          "text": "jlesage/Alpine"
+        },
+        {
+          "text": "ich777/Debian"
+        }
+      ]
+    }
+  ]
+}
