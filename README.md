@@ -93,19 +93,17 @@ If it has earned a place on your server or computer, toss a coin to your knight:
 
 The files and folders in these pictures are made up.
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/krusader/main/.github/assets/screenshots/krusader-panes.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/krusader/main/.github/assets/screenshots/krusader-panes-light.png" alt="Krusader in dark mode with a folder of movies on the left and a downloads folder on the right" width="100%"></picture></p>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/krusader/main/.github/assets/screenshots/krusader-panes.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/krusader/main/.github/assets/screenshots/krusader-panes-light.png" alt="Krusader in dark mode with a folder of movies on the left and a downloads folder on the right" width="100%"></picture><br>
+  Krusader is KDE's twin pane file manager, here with all your shares in reach.
+</p>
 
-### Two panes, one browser tab
+<br><br>
 
-Krusader is KDE's twin pane file manager, here with all your shares in reach. Copy or move files from one side to the other with a single key.
-
-<br>
-
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/krusader/main/.github/assets/screenshots/krusader-extract.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/krusader/main/.github/assets/screenshots/krusader-extract-light.png" alt="The right click menu on a RAR archive in Krusader, with the Extract submenu, Rename with KRename and the copy and move actions" width="100%"></picture></p>
-
-### Right click, extract here
-
-It opens RAR, 7z, ZIP and a dozen more formats. KRename is in the same menu when a whole batch needs new names.
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/krusader/main/.github/assets/screenshots/krusader-extract.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/krusader/main/.github/assets/screenshots/krusader-extract-light.png" alt="The right click menu on a RAR archive in Krusader, with the Extract submenu, Rename with KRename and the copy and move actions" width="100%"></picture><br>
+  Right-click an archive to extract it, with support for RAR, 7z, ZIP and a dozen more formats.
+</p>
 
 <br>
 
