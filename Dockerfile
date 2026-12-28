@@ -19,7 +19,7 @@
 # ubunturesolute is Ubuntu 26.04 (Krusader 2.9.0 on KF6, #16) with Selkies
 # 2.3.0, which carries the Firefox/Safari clipboard fix for #27.
 # renovate: datasource=docker depName=ghcr.io/linuxserver/baseimage-selkies
-ARG BASE_TAG=ubunturesolute@sha256:bf73ae8efcf5c6810523875b7cd81903951beb474ee8b6c19bf48b0b95a17353
+ARG BASE_TAG=ubunturesolute@sha256:a191469985344bfd3fc74b18a0bc7b5cf70586a60fae1f39196b5dcf76d69b93
 # 1 builds Krusader from source with the panel icon tint patches in patches/
 # and installs it over the apt package; 0 keeps the plain apt Krusader as an
 # emergency fallback.
