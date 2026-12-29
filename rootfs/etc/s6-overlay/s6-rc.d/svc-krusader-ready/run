@@ -31,7 +31,7 @@ case "${KRUSADER_THEME:-dark}" in
     light | Light | breeze | Breeze | BreezeLight) TH="Breeze Light" ;;
     *) TH="Dark Mode" ;;
 esac
-/usr/local/bin/print-banner.sh "Krusader for Unraid" "${TH} · Selkies · KDE" 2>/dev/null || true
+/usr/local/bin/print-banner.sh "Krusader" "${TH} · Selkies · KDE" 2>/dev/null || true
 
 # Plain ANSI SGR codes rather than tput, which needs a terminfo database a
 # minimal container may lack. docker logs passes the bytes through, so an

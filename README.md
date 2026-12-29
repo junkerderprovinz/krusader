@@ -18,7 +18,7 @@
 <br>
 
 <p align="center">
-A modern, plug-and-play Docker image for <b>Krusader</b> on Unraid. Twin-pane file
+A modern, plug-and-play Docker image for <b>Krusader</b>. Twin-pane file
 management in your browser, powered by Selkies, with Dark Mode, Kate as
 external editor, full archive support and 33 UI languages, all configurable
 from the Unraid template, no SSH or config-file editing required.

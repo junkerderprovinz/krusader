@@ -381,5 +381,5 @@ jobs:
           username: ${{ vars.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
           repository: ${{ vars.DOCKERHUB_USERNAME }}/${{ env.IMAGE_NAME }}
-          short-description: "Krusader twin-pane file manager for Unraid, in your browser via Selkies, dark mode."
+          short-description: "The Krusader twin-pane file manager in your browser via Selkies, with dark mode."
           enable-url-completion: true

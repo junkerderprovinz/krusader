@@ -1,4 +1,4 @@
-# Krusader for Unraid: Known Issues & Fix Roadmap
+# Krusader: Known Issues & Fix Roadmap
 
 This document collects the **persistent, non-trivial bugs** discovered while
 hardening the container that **were not fixed in v1.0.x** because they require

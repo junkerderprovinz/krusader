@@ -1,4 +1,4 @@
-# Publishing Checklist: Krusader for Unraid
+# Publishing Checklist: Krusader
 
 Internal notes for getting this image listed on Unraid Community Applications.
 **Not** part of the user-facing docs.

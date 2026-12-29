@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.29@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 #
-# Krusader for Unraid, community edition, on the LinuxServer Selkies base image
+# Krusader, community edition, on the LinuxServer Selkies base image
 # (successor of their KasmVNC packaging): an X11 session under the window
 # manager built into Selkies, streamed to a web client as H.264 video.
 #
@@ -92,7 +92,7 @@ FROM ghcr.io/linuxserver/baseimage-selkies:${BASE_TAG}
 
 LABEL maintainer="junkerderprovinz"
 LABEL org.opencontainers.image.title="krusader"
-LABEL org.opencontainers.image.description="Krusader für Unraid mit Selkies-Web-Desktop, Dark Mode, Kate-Editor, RAR-Support und Multi-Language-UI"
+LABEL org.opencontainers.image.description="The Krusader twin-pane file manager on a fast Selkies web desktop, with native dark mode, Kate, krename and RAR support"
 LABEL org.opencontainers.image.source="https://github.com/junkerderprovinz/krusader"
 LABEL org.opencontainers.image.licenses="AGPL-3.0-only"
 LABEL org.opencontainers.image.vendor="junkerderprovinz"
